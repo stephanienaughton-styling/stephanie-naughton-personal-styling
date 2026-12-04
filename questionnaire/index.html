@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Questionnaire for clients of Stephanie Naughton Personal Styling.">
+<meta name="description" content="Style questionnaire for clients of SN Personal Styling.">
 <meta name="theme-color" content="#F4EEE6">
-<title>Questionnaire · Stephanie Naughton Personal Styling</title>
+<title>Style questionnaire · SN Personal Styling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&family=Archivo:wght@300..400&family=Tenor+Sans&display=swap" rel="stylesheet">
@@ -18,12 +18,11 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{overscroll-behavior-y:none}
   body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:660px;margin:0 auto;padding:56px 20px 88px}
   .mono{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 36px}
   .mono i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0.5px solid var(--taupe);font-family:'Tenor Sans',serif;font-style:normal;font-size:12px;letter-spacing:.12em}
-  .mono span{font-size:11px;letter-spacing:.34em;line-height:1.7;text-transform:uppercase;color:var(--muted);text-align:left}
+  .mono span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
   h1,h2{font-family:Newsreader,Georgia,serif;font-weight:300;margin:0}
   h1{font-size:46px;line-height:1.08;text-align:center;margin-bottom:14px}
   h1 em,h2 em{font-style:italic}
@@ -31,11 +30,15 @@
   .progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
   .progress span{height:2px;background:var(--taupe-soft);transition:background .3s}
   .progress span.on{background:var(--taupe)}
+  .saved-note{font-size:13px;color:var(--muted);text-align:center;margin:18px auto 32px;max-width:470px}
+  .intro:not([hidden]) + .saved-note{margin-top:-22px}
+  .saved-note button{background:none;border:0;padding:0;font:inherit;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .step-count{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
   .panel{background:var(--paper);border:1px solid var(--taupe-soft);padding:44px 40px}
-  h2{font-size:32px;margin-bottom:24px}
+  h2{font-size:32px;line-height:1.15;margin-bottom:24px}
   .lede{color:var(--muted);margin:-12px 0 30px;font-size:15px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+  .grid > div:not(.full){display:flex;flex-direction:column;justify-content:flex-end}
   .full{grid-column:1/-1}
   label,.label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);margin-bottom:2px}
   .req{color:var(--taupe)}
@@ -43,10 +46,14 @@
     width:100%;height:38px;padding:6px 0;border:0;border-bottom:1px solid var(--taupe-soft);background:transparent;
     font:inherit;font-size:16px;color:var(--ink);border-radius:0;transition:border-color .2s, box-shadow .2s
   }
+  select{width:100%;height:38px;padding:6px 24px 6px 0;border:0;border-bottom:1px solid var(--taupe-soft);border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238C7565'/%3E%3C/svg%3E") no-repeat right 4px center;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+  select:focus{outline:none;border-color:var(--ink);box-shadow:0 1px 0 0 var(--ink)}
   textarea{width:100%;min-height:100px;padding:12px;border:1px solid var(--taupe-soft);background:transparent;font:inherit;font-size:16px;color:var(--ink);border-radius:0;resize:vertical;transition:border-color .2s}
   input:focus,textarea:focus{outline:none;border-color:var(--ink)}
   input:focus{box-shadow:0 1px 0 0 var(--ink)}
   input::placeholder,textarea::placeholder{color:#B3A599}
+  #emailHint:empty{display:none}
+  #emailHint button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .hint{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.5;text-transform:none;letter-spacing:0}
 
   /* long question labels read as serif, not small caps */
@@ -60,49 +67,36 @@
 
   /* body shape cards */
   .shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  label.shape{position:relative;display:block;font:400 16px/1.6 Archivo,system-ui,sans-serif;border:1px solid var(--taupe-soft);background:transparent;padding:22px 8px 16px;text-align:center;cursor:pointer;transition:all .2s;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+  label.shape{position:relative;display:block;font:400 16px/1.6 Archivo,system-ui,sans-serif;border:1px solid var(--taupe-soft);background:transparent;padding:18px 10px 16px;text-align:center;cursor:pointer;transition:all .2s;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
   .shape input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .shape .name{font-family:Newsreader,serif;font-size:19px;font-style:italic;display:block}
+  .shape .name{font-family:Newsreader,serif;font-size:21px;font-style:italic;display:block}
   .shape small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
-  .shape svg *{vector-effect:non-scaling-stroke;stroke-width:.8px}
-  .shape svg{display:block;width:104px;height:156px;margin:0 auto 14px;color:var(--taupe);transition:color .2s}
+  .shape svg{display:block;width:34px;height:54px;margin:0 auto 10px;color:var(--taupe);transition:color .2s}
   .shape:has(input:checked) svg{color:#fff}
   .shape:hover{border-color:var(--taupe)}
   .shape:has(input:checked){background:var(--taupe);border-color:var(--taupe);color:#fff}
   .shape:has(input:checked) small{color:rgba(255,255,255,.85)}
   .shape:has(input:focus-visible){outline:2px solid var(--taupe);outline-offset:2px}
 
-  /* retailer sizes */
-  table.sizes{width:100%;border-collapse:collapse;font-size:14px}
-  table.sizes th{font-weight:400;text-align:left;color:var(--taupe);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0 10px 4px 0}
-  table.sizes td{padding:0 10px 4px 0}
-  table.sizes input{height:34px;font-size:16px}
-  table.sizes td.x{width:36px;padding:0}
-  .link{background:none;border:none;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;padding:10px 0 0;font:inherit;font-size:14px;cursor:pointer}
-  .remove{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;padding:6px}
-  .remove:hover{color:var(--danger)}
 
   /* measurement diagram: figure with the four inputs beside it */
   .dgwrap{margin:6px auto 0}
-  .dg{position:relative;width:340px;height:352px;transform-origin:0 0}
-  .dg svg{position:absolute;left:0;top:0;width:340px;height:352px}
+  .dg{position:relative;width:340px;height:384px;transform-origin:0 0}
+  .dg svg{position:absolute;left:0;top:0;width:340px;height:384px}
   .dg .tp{transition:opacity .2s}
   .rw-col{position:absolute;left:230px;right:0;top:0;display:flex;flex-direction:column;gap:0}
   .rw{height:88px}
+  #r-shoulder{height:120px}
+  #r-shoulder .rn{min-height:64px}
   .rw label{display:flex;align-items:flex-end;gap:.35em;height:26px;margin-bottom:0;font-size:10.5px;letter-spacing:.1em;line-height:1.25}
   .rw input{height:30px;padding:2px 0}
-  .rw.on input{border-bottom-color:var(--ink)}
   .rw .rn{display:block;min-height:32px;margin-top:0;line-height:1.25;font:italic 300 13px Newsreader,Georgia,serif;color:var(--muted);text-transform:none;letter-spacing:0}
   .mhead{max-width:340px;margin:0 auto 10px}
-  .mhead svg{display:block;width:44px;height:20px;margin-bottom:6px;overflow:visible}
   .mhead .mt{display:block;font:300 18px/1.35 Newsreader,Georgia,serif;color:var(--ink)}
   .mhead .ms{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-  .rw .hf{display:block;width:max-content;min-height:32px;margin-top:0;line-height:1.25;font:italic 300 13px Newsreader,Georgia,serif;color:var(--taupe);cursor:pointer;text-transform:none;letter-spacing:0}
-  .rw .hf:hover,.rw.on .hf{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .rw .hf:focus-visible{outline:2px solid var(--taupe);outline-offset:2px}
-  #helpbox{max-width:340px;margin:0 auto;font-size:13px;font-weight:300;line-height:1.6;color:#5A4A40}
-  #helpbox p{margin:0}
-  #helpbox .ht{display:block;font:italic 300 16px Newsreader,Georgia,serif;color:var(--ink);margin-bottom:2px}
+  .mhead .ms + .ms{margin-top:8px}
+  .mhead .nt{background:none;border:0;padding:0;font:inherit;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .mhead .tip{font:italic 300 15px/1.45 Newsreader,Georgia,serif;color:var(--ink);border-left:2px solid var(--taupe-soft);padding-left:10px}
 
   /* photos */
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -132,15 +126,13 @@
   .btn{font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:opacity .2s}
   .btn.ghost{background:transparent;color:var(--ink)}
   .btn:disabled{opacity:.5;cursor:wait}
-  .btn:focus-visible,.link:focus-visible,.remove:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
-  .sending{position:fixed;inset:0;z-index:100;background:rgba(244,238,230,.96);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
-  .sending.on{display:flex}
-  .sending .box{max-width:360px;width:100%}
-  .sending h2{font:italic 300 28px Newsreader,Georgia,serif;margin:0 0 10px;color:var(--ink)}
-  .sending p{margin:0 0 22px;font-size:15px;line-height:1.5;color:var(--muted)}
-  .sending .bar{height:2px;background:var(--taupe-soft);overflow:hidden}
-  .sending .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .6s ease-out}
-  .sending .msg{margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+  .btn:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+  .replyto{margin:26px 0 0;text-align:center;font:italic 300 16px/1.5 Newsreader,Georgia,serif;color:var(--ink)}
+  .replyto:empty{display:none}
+  .replyto button{background:none;border:0;padding:0 0 0 6px;font:300 13px Archivo,sans-serif;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .done .sent-to{margin-top:14px;font-size:14px}
+  .done .ref{margin-top:28px}
+  .done a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
   .error{color:var(--danger);font-size:14px;min-height:1.4em;margin:18px 0 0;text-align:center}
   .cf{margin-top:26px;display:flex;justify-content:center}
 
@@ -157,7 +149,6 @@
     .grid{grid-template-columns:1fr}
     .grid.two{grid-template-columns:1fr 1fr;gap:14px 18px}
     .shapes{grid-template-columns:repeat(2,1fr)}
-    .shape svg{width:88px;height:132px}
     .buttons{flex-direction:column-reverse;align-items:stretch}
     .btn{width:100%}
   }
@@ -165,10 +156,11 @@
 </head>
 <body>
 <main class="wrap">
-  <div class="mono"><i>SN</i><span>Stephanie Naughton<br>Personal styling</span></div>
-  <h1>Style <em>Questionnaire</em></h1>
-  <p class="intro">Thank you for taking the time. Your answers help me understand your true size and shape, so everything I recommend fits you properly.</p>
+  <div class="mono"><i>SN</i><span>Personal styling</span></div>
+  <h1>Style <em>questionnaire</em></h1>
+  <p class="intro" id="intro">This is the starting point for me to get to know you and what we can achieve together for you. More detail will help me to help you the most. But if there's anything you find too personal, that's fine, leave it out. I'm not here to judge, only to help you. And if you're unsure what to put for anything, we can amend it later together.</p>
 
+  <p class="saved-note" id="savedNote">Your answers save on this device as you go, so you can come back and finish later.</p>
   <div class="progress" id="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <p class="step-count" id="stepCount">Step 1 of 4</p>
 
@@ -178,35 +170,20 @@
 
     <!-- STEP 1: CONTACT -->
     <section class="panel step" data-step="0">
-      <h2>Contact <em>information</em></h2>
       <div class="grid">
         <div class="full">
           <label for="name">Name&nbsp;<span class="req">*</span></label>
           <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
-        <div>
+        <div class="full">
           <label for="email">Email&nbsp;<span class="req">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-        <div>
-          <label for="mobile">Mobile&nbsp;<span class="req">*</span></label>
-          <input type="tel" id="mobile" name="mobile" autocomplete="tel" required>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailHint">
+          <p class="hint" id="emailHint" aria-live="polite"></p>
         </div>
         <div class="full">
-          <label for="address_1">Address line 1</label>
-          <input type="text" id="address_1" name="address_1" autocomplete="address-line1">
-        </div>
-        <div class="full">
-          <label for="address_2">Address line 2</label>
-          <input type="text" id="address_2" name="address_2" autocomplete="address-line2">
-        </div>
-        <div>
-          <label for="postcode">Postcode / ZIP</label>
-          <input type="text" id="postcode" name="postcode" autocomplete="postal-code">
-        </div>
-        <div>
-          <label for="country">Country</label>
-          <input type="text" id="country" name="country" value="United Kingdom" autocomplete="country-name">
+          <label for="alt_contact">Phone or social media</label>
+          <input type="text" id="alt_contact" name="alt_contact" autocomplete="off" placeholder="e.g. +44 7700 900123 or @yourname on Instagram">
+          <p class="hint">A phone number (with your country code) or any social media handle, just in case I can't reach you by email.</p>
         </div>
       </div>
       <div class="buttons">
@@ -217,15 +194,27 @@
 
     <!-- STEP 2: PERSONAL INFORMATION -->
     <section class="panel step" data-step="1" hidden>
-      <h2>Personal <em>information</em></h2>
+      <h2>To help me identify <em>your shape</em>&hellip;</h2>
+      <p class="lede">Just to help me in identifying your shape, I am asking for some size details in this section.</p>
       <div class="grid two">
         <div>
           <label for="age">Age</label>
-          <input type="number" id="age" name="age" inputmode="numeric">
+          <input type="number" id="age" name="age" min="16" max="120" inputmode="numeric">
         </div>
         <div>
           <label for="height_cm">Height (cm)</label>
-          <input type="number" id="height_cm" name="height_cm" step="any" inputmode="decimal">
+          <input type="number" id="height_cm" name="height_cm" min="100" max="230" step="0.1" inputmode="decimal">
+        </div>
+        <div class="full">
+          <label for="size_system">Your sizes below are</label>
+          <select id="size_system" name="size_system">
+            <option value="" selected></option>
+            <option value="UK">UK sizes</option>
+            <option value="US">US sizes</option>
+            <option value="EU">European sizes</option>
+            <option value="AU/NZ">Australian / NZ sizes</option>
+            <option value="Other">Other (please say in the boxes)</option>
+          </select>
         </div>
         <div>
           <label for="bra_size">Bra size</label>
@@ -236,55 +225,43 @@
           <input type="text" id="shoe_size" name="shoe_size">
         </div>
         <div>
-          <label for="dress_top">Dress size (top)</label>
+          <label for="dress_top">Usual size: Tops</label>
           <input type="text" id="dress_top" name="dress_top">
         </div>
         <div>
-          <label for="dress_bottoms">Dress size (bottoms)</label>
+          <label for="dress_bottoms">Usual size: Bottoms</label>
           <input type="text" id="dress_bottoms" name="dress_bottoms">
-        </div>
-        <div>
-          <label for="hair_colour">Hair colour</label>
-          <input type="text" id="hair_colour" name="hair_colour">
-        </div>
-        <div>
-          <label for="skin_tone">Skin tone</label>
-          <input type="text" id="skin_tone" name="skin_tone" placeholder="e.g. fair, olive">
         </div>
       </div>
 
       <div class="mset">
-        <div class="mhead"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M3,10 A19,8 0 0 1 41,10" fill="none" stroke="#8C7565" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M3,10 A19,8 0 0 0 41,10" fill="none" stroke="#6B4F40" stroke-width="2.5"/></svg><span class="mt">Half body</span><span class="ms">Measure the front half only, from one side of your body to the other. All measurements in cm.</span></div>
+        <div class="mhead"><span class="mt">Measurements</span><span class="ms">Using a soft tape measure, measure all the way round each part of your body in centimetres (cm). Keep the tape level and snug, but not tight.</span><span class="ms"><button type="button" class="nt" id="noTape" aria-expanded="false" aria-controls="noTapeTip">No soft tape measure?</button></span><span class="ms tip" id="noTapeTip" hidden>Use a piece of string instead. Wrap it round, mark where it meets, then measure the string against a ruler.</span></div>
         <div class="dgwrap">
           <div class="dg">
-            <svg role="img" aria-label="Front-view figure with four measuring tapes across the front half: shoulder, bust, waist and hips"><g transform="translate(-170,-5) scale(0.9)"><ellipse cx="300" cy="56" rx="28" ry="34" fill="#FBF8F3" stroke="#CDBFB0" stroke-width="0.8"/><path fill="#FBF8F3" stroke="#CDBFB0" stroke-width="0.8" d="M272,88 Q246,96 240,112 Q228,148 220,196 L212,238 L230,243 L242,200 Q248,178 252,160 Q258,184 264,205 Q252,228 244,262 L266,450 L294,450 L300,300 L306,450 L334,450 L356,262 Q348,228 336,205 Q342,184 348,160 Q352,178 358,200 L370,243 L388,238 L380,196 Q372,148 360,112 Q354,96 328,88 Z"/><g class="tp" id="t-shoulder"><path d="M244,100 A56,3 0 0 0 356,100" fill="none" stroke="#6B4F40" stroke-width="2"/><circle cx="244" cy="100" r="3" fill="#6B4F40"/><circle cx="356" cy="100" r="3" fill="#6B4F40"/></g><g class="tp" id="t-bust"><path d="M252,158 A48,7 0 0 0 348,158" fill="none" stroke="#6B4F40" stroke-width="2"/><circle cx="252" cy="158" r="3" fill="#6B4F40"/><circle cx="348" cy="158" r="3" fill="#6B4F40"/></g><g class="tp" id="t-waist"><path d="M264,205 A36,6 0 0 0 336,205" fill="none" stroke="#6B4F40" stroke-width="2"/><circle cx="264" cy="205" r="3" fill="#6B4F40"/><circle cx="336" cy="205" r="3" fill="#6B4F40"/></g><g class="tp" id="t-hips"><path d="M244,262 A56,8 0 0 0 356,262" fill="none" stroke="#6B4F40" stroke-width="2"/><circle cx="244" cy="262" r="3" fill="#6B4F40"/><circle cx="356" cy="262" r="3" fill="#6B4F40"/></g></g><g stroke="#CDBFB0" stroke-width="0.7"><line x1="154" y1="85" x2="226" y2="73"/><line x1="147" y1="137" x2="226" y2="161"/><line x1="136" y1="180" x2="226" y2="249"/><line x1="154" y1="231" x2="226" y2="337"/></g></svg>
+            <svg role="img" aria-label="Front-view figure with four measuring tapes all the way round: shoulders, bust, waist and hips"><g transform="translate(-170,-5) scale(0.9)"><path fill="#FBF8F3" stroke="#CDBFB0" stroke-width="0.8" d="M285,96 L285,113 C264,115 238,117 233,134 L227,160 Q221,200 221,215 L223,276 Q222,296 231,298 Q240,299 240,285 L240,276 L241,215 Q243,180 248,148 C241,164 240,184 256,187 Q262,200 265,216 Q250,238 245,256 Q241,276 248,306 L266,450 L294,450 L300,308 L306,450 L334,450 L352,306 Q359,276 355,256 Q350,238 335,216 Q338,200 344,187 C360,184 359,164 352,148 Q357,180 359,215 L360,276 L360,285 Q360,299 369,298 Q378,296 377,276 L379,215 Q379,200 373,160 L367,134 C362,117 336,115 315,113 L315,96 Z"/><path d="M248,148 C241,164 240,184 256,187 L264,187 L264,148 Z M352,148 C359,164 360,184 344,187 L336,187 L336,148 Z" fill="#FBF8F3"/><path d="M248,148 C241,164 240,184 256,187 M352,148 C359,164 360,184 344,187" fill="none" stroke="#CDBFB0" stroke-width="0.8"/><ellipse cx="300" cy="68" rx="27" ry="33" fill="#FBF8F3" stroke="#CDBFB0" stroke-width="0.8"/><g class="tp" id="t-shoulder"><path d="M233,132 A67,6 0 0 1 367,132" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M233,132 A67,6 0 0 0 367,132" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(330.1,137.4) rotate(-2.6)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(269.9,126.6) rotate(177.4)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tp" id="t-bust"><path d="M241,174 A59,7 0 0 1 359,174" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M241,174 A59,7 0 0 0 359,174" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(326.6,180.3) rotate(-3.4)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(273.4,167.7) rotate(176.6)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tp" id="t-waist"><path d="M265,216 A35,6 0 0 1 335,216" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M265,216 A35,6 0 0 0 335,216" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(315.8,221.4) rotate(-4.9)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(284.2,210.6) rotate(175.1)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tp" id="t-hips"><path d="M242,270 A58,8 0 0 1 358,270" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M242,270 A58,8 0 0 0 358,270" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(326.1,277.1) rotate(-4.0)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(273.9,262.9) rotate(176.0)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g></g><g stroke="#CDBFB0" stroke-width="0.7"><line x1="161" y1="114" x2="226" y2="105"/><line x1="153" y1="152" x2="226" y2="193"/><line x1="132" y1="189" x2="226" y2="281"/><line x1="152" y1="238" x2="226" y2="369"/></g></svg>
             <div class="rw-col">
               <div class="rw" id="r-shoulder">
-                <label for="shoulder_cm">Shoulder width</label>
-                <span class="hf" role="button" tabindex="0" aria-expanded="false" aria-controls="helpbox">How to find</span>
-                <input type="number" id="shoulder_cm" name="shoulder_cm" step="any" inputmode="decimal">
+                <label for="shoulder_cm">Shoulders</label>
+                <span class="rn">the topmost part of your upper arms, without the tape slipping up</span>
+                <input type="number" id="shoulder_cm" name="shoulder_cm" min="60" max="200" step="0.1" inputmode="decimal">
               </div>
               <div class="rw" id="r-bust">
                 <label for="bust_cm">Bust</label>
                 <span class="rn">fullest part of your bust</span>
-                <input type="number" id="bust_cm" name="bust_cm" step="any" inputmode="decimal">
+                <input type="number" id="bust_cm" name="bust_cm" min="50" max="200" step="0.1" inputmode="decimal">
               </div>
               <div class="rw" id="r-waist">
                 <label for="waist_cm">Waist</label>
                 <span class="rn">narrowest part of your waist</span>
-                <input type="number" id="waist_cm" name="waist_cm" step="any" inputmode="decimal">
+                <input type="number" id="waist_cm" name="waist_cm" min="40" max="200" step="0.1" inputmode="decimal">
               </div>
               <div class="rw" id="r-hips">
                 <label for="hips_cm">Hips</label>
                 <span class="rn">fullest part of your hips</span>
-                <input type="number" id="hips_cm" name="hips_cm" step="any" inputmode="decimal">
+                <input type="number" id="hips_cm" name="hips_cm" min="50" max="200" step="0.1" inputmode="decimal">
               </div>
             </div>
           </div>
-        </div>
-        <div id="helpbox" hidden>
-          <span class="ht">How to find shoulder width</span>
-          <p>Press your fingertip along the hard area on top of your shoulder and walk it outwards. The bone is firm and will not sink in. Once you reach a part that sinks in a little and feels softer, that is your point. Measure from this point to the same point on your other shoulder, in a very slightly curved line across the top of your shoulders.</p>
         </div>
       </div>
 
@@ -309,23 +286,28 @@
 
     <!-- STEP 3: YOUR STYLE -->
     <section class="panel step qs" data-step="2" hidden>
-      <h2>Your <em>style</em></h2>
-      <p class="lede">The more information you can give, the better. This applies to every question below. Honest answers are the most useful ones, and there are no wrong answers.</p>
+      <h2>A little about your style, <em>situation and goals</em>&hellip;</h2>
+      <p class="lede">It'll help me if you can give lots of details. The more detail, the more helpful. If you're not sure what to say, simply do your best and we'll work through it together later.</p>
       <div class="grid">
         <div class="full">
-          <label for="shopping_difficulties">What (if any) difficulties do you find when buying clothes for yourself?</label>
+          <label for="shopping_difficulties">What IF any difficulties do you find when buying clothes for yourself?</label>
           <textarea id="shopping_difficulties" name="shopping_difficulties"></textarea>
         </div>
         <div class="full">
-          <span class="label">Sizes by retailer</span>
-          <p class="hint flush">It's very helpful to know what size you wear in different retailers. For example, a size 12 in M&amp;S is very different from a size 12 in Zara. Equally, if the size of your upper and lower body differs, please provide details (e.g. &ldquo;I'm a 16 in tops from Zara but a 12 in bottoms&rdquo;). Likewise with your shoe size: if you are in between sizes, please let me know.</p>
-          <table class="sizes">
-            <thead>
-              <tr><th>Retailer</th><th>Top</th><th>Bottoms</th><th>Shoe</th><th></th></tr>
-            </thead>
-            <tbody id="sizeRows"></tbody>
-          </table>
-          <button type="button" class="link" id="addRow">+ Add a retailer</button>
+          <label for="weight_gain">If you put on weight, where does it usually go?</label>
+          <textarea id="weight_gain" name="weight_gain"></textarea>
+        </div>
+        <div class="full">
+          <label for="conscious_areas">What IF any areas of your body are you conscious of?</label>
+          <textarea id="conscious_areas" name="conscious_areas"></textarea>
+        </div>
+        <div class="full">
+          <label for="hard_to_dress">What IF any areas of your body do you struggle to dress?</label>
+          <textarea id="hard_to_dress" name="hard_to_dress"></textarea>
+        </div>
+        <div class="full">
+          <label for="shops">Which shops do you like and/or generally shop in? And, does the size differ for you in any of these shops?</label>
+          <textarea id="shops" name="shops"></textarea>
         </div>
         <div class="full">
           <label for="style_now">How would you describe your current style versus the style you're hoping to achieve?</label>
@@ -361,10 +343,10 @@
       <div class="photoinfo">
         <p class="pi-title">A few things that help me</p>
         <ul>
-          <li>If you can, find a spot with natural daylight and a plain background</li>
-          <li>Please avoid dark clothing. Fitted, light-coloured clothes are best</li>
-          <li>Hold your phone upright and level, not tilted up or down, ideally in 3:4, and stand far enough back for me to see you from head to toe</li>
-          <li>A timer on your phone works well, or ask someone to take them for you</li>
+          <li>If you can, find a spot with natural daylight and a plain background.</li>
+          <li>Please avoid dark clothing. Fitted, light-coloured clothes are best, but not compressive gym wear.</li>
+          <li>Hold your phone upright and level, not tilted up or down, ideally in 3:4, and stand far enough back for me to see you from head to toe.</li>
+          <li>A timer on your phone works well, or ask someone to take them for you.</li>
         </ul>
       </div>
       <div class="slots" id="slots"></div>
@@ -374,8 +356,9 @@
         <span>I agree that Stephanie Naughton Personal Styling can store my answers and photos to prepare my styling. I know I can ask for them to be deleted at any time.&nbsp;<span class="req">*</span></span>
       </label>
 
-      <div class="cf"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGHMKv6KU__BsyzP" data-theme="light"></div></div>
+      <div class="cf"><div class="cf-turnstile" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY" data-theme="light"></div></div>
 
+      <p class="replyto" id="replyTo"></p>
       <p class="error" id="error" role="alert"></p>
 
       <div class="buttons">
@@ -384,35 +367,22 @@
       </div>
     </section>
   </form>
-  <div class="sending" id="sending" role="status" aria-live="polite"><div class="box">
-    <h2>Sending your questionnaire</h2>
-    <p>This can take up to half a minute while your photos upload. Please keep this page open.</p>
-    <div class="bar"><i id="sendBar"></i></div>
-    <div class="msg" id="sendMsg">Uploading</div>
-  </div></div>
 
   <section class="done" id="done" hidden>
     <h2>Thank <em>you</em></h2>
     <p>Your questionnaire has arrived. I'll review it and be in touch soon.</p>
+    <p class="sent-to" id="sentTo"></p>
+    <p class="sent-to">If you haven't heard from me within 3 working days, please email me at <a href="mailto:stephanie@stephanienaughtonpersonalstyling.com">stephanie@stephanienaughtonpersonalstyling.com</a>, just in case my reply has gone astray.</p>
+    <p class="ref">Reference <span id="ref"></span></p>
   </section>
 </main>
 
-<template id="sizeRow">
-  <tr>
-    <td><input type="text" name="row_retailer" aria-label="Retailer" placeholder="e.g. M&amp;S"></td>
-    <td><input type="text" name="row_top" aria-label="Top size"></td>
-    <td><input type="text" name="row_bottoms" aria-label="Bottoms size"></td>
-    <td><input type="text" name="row_shoe" aria-label="Shoe size"></td>
-    <td class="x"><button type="button" class="remove" data-remove aria-label="Remove row">×</button></td>
-  </tr>
-</template>
-
 <script>
 /* ---- Configuration: paste your values here ---- */
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyRMBD4GlLf6V-8065fbtPEXuG-RuWmHWffKl_FFzYqTGz4ZWEP4hbS7SL42laqENIl/exec';
+const ENDPOINT = 'REPLACE_WITH_APPS_SCRIPT_WEB_APP_URL';
 /* TEMPORARY, for design only: adds a bar for jumping between steps and stops the form sending.
    Set to false before the site goes live. */
-const DESIGN_MODE = false;
+const DESIGN_MODE = true;
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -428,23 +398,35 @@ function show(i, scroll = true) {
   panels.forEach((p, k) => p.hidden = k !== i);
   bars.forEach((b, k) => b.classList.toggle('on', k <= i));
   $('#stepCount').textContent = `Step ${i + 1} of ${panels.length}`;
+  $('#intro').hidden = i !== 0;
   errorBox.textContent = '';
   fitDiagram();
-  if (scroll) toTop();
-  saveSoon();
+  if (i === panels.length - 1) showReplyTo();
+  saveProgress();
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function toTop() {
-  // jump (not glide) once the new step has laid out, so it can't stop part-way down the page
-  window.scrollTo(0, 0);
-  requestAnimationFrame(() => { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 60); });
+
+function showReplyTo() {
+  const box = $('#replyTo'), email = $('#email').value.trim();
+  box.textContent = '';
+  if (!email) return;
+  const change = el('button', null, 'Change');
+  change.type = 'button';
+  change.addEventListener('click', () => { show(0); $('#email').focus(); });
+  box.append(`I'll reply to ${email}`, change);
 }
 
 function setDone(done) {
+  $('#savedNote').hidden = done;
+  const email = $('#email').value.trim();
+  $('#sentTo').textContent = email
+    ? `I've sent a confirmation to ${email}. My emails come from @stephanienaughtonpersonalstyling.com, so if it hasn't arrived in a few minutes, please check your spam folder and mark it as "not spam". That way my reply will reach you too.`
+    : '';
   form.hidden = done;
   $('#progress').hidden = done;
   $('#stepCount').hidden = done;
   $('#done').hidden = !done;
-  toTop();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function firstInvalid(i) {
@@ -459,7 +441,7 @@ $$('[data-next]').forEach(btn => btn.addEventListener('click', () => {
 $$('[data-back]').forEach(btn => btn.addEventListener('click', () => show(step - 1)));
 
 /* ---- Measurement diagram: scale to fit narrow screens ---- */
-const DG_W = 340, DG_H = 352;
+const DG_W = 340, DG_H = 384;
 function fitDiagram() {
   $$('.dgwrap').forEach(wrap => {
     const room = wrap.parentElement.clientWidth;
@@ -472,33 +454,11 @@ function fitDiagram() {
 }
 window.addEventListener('resize', fitDiagram);
 
-/* ---- "How to find" shoulder width ---- */
-const helpLink = $('.hf');
-function toggleHelp() {
-  const open = $('#helpbox').hidden;
-  $('#helpbox').hidden = !open;
-  helpLink.setAttribute('aria-expanded', open);
-  $('#r-shoulder').classList.toggle('on', open);
-  $$('#t-bust, #t-waist, #t-hips').forEach(t => t.style.opacity = open ? '.25' : '');
-}
-
-/* ---- Number keypads: stop the page re-centring the field every time one is tapped ---- */
-$$('input[type=number]').forEach(inp => inp.addEventListener('focus', () => {
-  const y0 = window.scrollY;
-  [0, 80, 180, 320].forEach(t => setTimeout(() => { if (document.activeElement === inp) window.scrollTo(0, y0); }, t));
-  // once the keypad is up, nudge only as far as needed to keep the field visible
-  setTimeout(() => {
-    if (document.activeElement !== inp) return;
-    const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
-    const r = inp.getBoundingClientRect();
-    if (r.bottom > vh - 16) window.scrollBy(0, r.bottom - (vh - 16));
-    else if (r.top < 16) window.scrollBy(0, r.top - 16);
-  }, 420);
-}));
-
-helpLink.addEventListener('click', toggleHelp);
-helpLink.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHelp(); }
+/* ---- "If you don't have one?" tape tip ---- */
+$('#noTape').addEventListener('click', e => {
+  const tip = $('#noTapeTip'), open = tip.hidden;
+  tip.hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', open);
 });
 
 /* ---- Body shapes: pick several; "Not sure" stands alone ---- */
@@ -510,73 +470,51 @@ shapeBoxes.forEach(cb => cb.addEventListener('change', () => {
   });
 }));
 
-/* ---- Retailer size rows ---- */
-function addRow() { $('#sizeRows').append($('#sizeRow').content.cloneNode(true)); }
-$('#addRow').addEventListener('click', addRow);
-$('#sizeRows').addEventListener('click', e => {
-  if (e.target.matches('[data-remove]')) e.target.closest('tr').remove();
-});
-addRow();
-
-/* ---- Keep answers if the page is refreshed by accident (pull-to-refresh, swipe back) ---- */
-var SAVE_KEY = 'sn-questionnaire-v1', SAVE_DAYS = 3;
-var saveTimer = null;
-function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
-function saveNow() {
-  try {
-    const d = { ts: Date.now(), step, fields: {}, checks: {}, sizes: [] };
-    $$('input,textarea', form).forEach(el => {
-      const n = el.name;
-      if (!n || n === 'website' || n.startsWith('row_') || el.type === 'file' || n === 'cf-turnstile-response') return;
-      if (el.type === 'checkbox' || el.type === 'radio') d.checks[n + '|' + el.value] = el.checked;
-      else d.fields[n] = el.value;
-    });
-    $$('#sizeRows tr').forEach(tr => d.sizes.push(['retailer', 'top', 'bottoms', 'shoe'].map(k => tr.querySelector(`[name=row_${k}]`).value)));
-    localStorage.setItem(SAVE_KEY, JSON.stringify(d));
-  } catch (e) { /* storage unavailable: carry on */ }
+/* ---- Size examples follow the chosen sizing system ---- */
+const SIZE_EXAMPLES = {
+  'UK':    ['38DD', '6', '16', '18'],
+  'US':    ['38DD', '8.5', '14', '16'],
+  'EU':    ['85E', '39', '44', '46'],
+  'AU/NZ': ['16DD', '7.5', '16', '18'],
+  'Other': ['UK 38DD', 'EU 39', 'US 14', 'UK 18'],
+};
+function setSizeExamples() {
+  const ex = SIZE_EXAMPLES[$('#size_system').value] || SIZE_EXAMPLES.UK;
+  ['#bra_size', '#shoe_size', '#dress_top', '#dress_bottoms'].forEach((id, i) => $(id).placeholder = `e.g. ${ex[i]}`);
 }
-function restoreSaved() {
-  try {
-    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if (!d || Date.now() - d.ts > SAVE_DAYS * 864e5) return;
-    $$('input,textarea', form).forEach(el => {
-      const n = el.name;
-      if (!n) return;
-      if (el.type === 'checkbox' || el.type === 'radio') { if ((n + '|' + el.value) in d.checks) el.checked = d.checks[n + '|' + el.value]; }
-      else if (n in d.fields) el.value = d.fields[n];
-    });
-    if (d.sizes && d.sizes.length) {
-      $('#sizeRows').innerHTML = '';
-      d.sizes.forEach(r => { addRow(); const tr = $('#sizeRows').lastElementChild; ['retailer', 'top', 'bottoms', 'shoe'].forEach((k, i) => tr.querySelector(`[name=row_${k}]`).value = r[i] || ''); });
-    }
-    if (Number.isInteger(d.step) && d.step > 0 && d.step < panels.length) show(d.step, false);
-  } catch (e) { /* ignore a bad save */ }
-}
-function clearSaved() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+$('#size_system').addEventListener('change', setSizeExamples);
+setSizeExamples();
 
-/* ---- Keyboard "Next / Go": move to the next field instead of submitting the form ---- */
-form.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  const el = e.target;
-  if (!el.matches('input') || el.matches('[type=checkbox],[type=radio],[type=file],[type=button],[type=submit]')) return;
-  e.preventDefault();
-  const fields = [...panels[step].querySelectorAll('input,textarea')]
-    .filter(f => !f.matches('[type=checkbox],[type=radio],[type=file],[type=hidden],.hp') && f.offsetParent !== null);
-  const next = fields[fields.indexOf(el) + 1];
-  if (next) { next.focus(); return; }
-  el.blur(); // last typed field on this step: close the keyboard and show what comes next
-  const after = $('#shapeLabel');
-  if (after && panels[step].contains(after)) after.scrollIntoView({ block: 'start', behavior: 'smooth' });
-});
-form.addEventListener('input', saveSoon);
-form.addEventListener('change', saveSoon);
-$('#sizeRows').addEventListener('click', saveSoon);
-restoreSaved();
+/* ---- Email: catch common domain typos (e.g. gmial.com) ---- */
+const DOMAINS = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 'outlook.com', 'live.com', 'live.co.uk',
+  'icloud.com', 'me.com', 'yahoo.com', 'yahoo.co.uk', 'aol.com', 'btinternet.com', 'sky.com', 'virginmedia.com', 'protonmail.com'];
+function editDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function checkEmail() {
+  const input = $('#email'), hint = $('#emailHint');
+  hint.textContent = '';
+  const [user, domain] = input.value.trim().toLowerCase().split('@');
+  if (!user || !domain || DOMAINS.includes(domain)) return;
+  const best = DOMAINS.map(d => [d, editDistance(domain, d)]).sort((a, b) => a[1] - b[1])[0];
+  if (best[1] > 2) return;
+  const fix = `${user}@${best[0]}`;
+  const btn = el('button', null, fix);
+  btn.type = 'button';
+  btn.addEventListener('click', () => { input.value = fix; hint.textContent = ''; });
+  hint.append('Did you mean ', btn, '?');
+}
+$('#email').addEventListener('blur', checkEmail);
 
 /* ---- Photos: one per slot, resized in the browser so uploads stay quick ---- */
 const SLOTS = [
   { key: 'headshot', title: 'Headshot', sub: 'Your face only, no filter' },
-  { key: 'front', title: 'Full length', sub: 'Facing the camera, feet together or slightly apart, arms relaxed down by your sides, a little away from your body' },
+  { key: 'front', title: 'Full length', required: true, sub: 'Facing the camera, feet together or slightly apart, arms relaxed down by your sides, a little away from your body' },
   { key: 'side', title: 'Side', sub: 'Full length, from the side. Feet together, standing straight, arms down by your sides' },
   { key: 'back', title: 'Back', sub: 'Full length, from the back. Standing straight, arms down by your sides. Optional' },
 ];
@@ -620,6 +558,7 @@ function renderSlots() {
         errorBox.textContent = `I couldn't read ${file.name}. Try a JPG or PNG.`;
       }
       renderSlots();
+      saveProgress();
     });
     slot.append(input);
 
@@ -634,11 +573,12 @@ function renderSlots() {
         e.preventDefault();
         delete slotData[sl.key];
         renderSlots();
+        saveProgress();
       });
       slot.append(img, el('span', 'cap', `${i + 1}. ${sl.title}`), del);
     } else {
       const inner = el('span', 'in');
-      inner.append(el('span', 'num', i + 1), el('span', 't', sl.title), el('span', 'sub', sl.sub), el('span', 'add', 'Add photo'));
+      inner.append(el('span', 'num', i + 1), el('span', 't', sl.title + (sl.required ? ' *' : '')), el('span', 'sub', sl.sub), el('span', 'add', 'Add photo'));
       slot.append(inner);
     }
     return slot;
@@ -646,55 +586,82 @@ function renderSlots() {
 }
 renderSlots();
 
+
+/* ---- Save progress on this device, so people can finish later ---- */
+const SAVE_KEY = 'sn-questionnaire-v1';
+const SKIP = ['website', 'cf-turnstile-response'];
+function saveProgress() {
+  const fields = {};
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(f => {
+    if (f.type === 'file' || SKIP.includes(f.name)) return;
+    if (f.type === 'checkbox') {
+      if (f.checked) (fields[f.name] = fields[f.name] || []).push(f.value);
+    } else fields[f.name] = f.value;
+  });
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ fields, step }));
+    localStorage.setItem(SAVE_KEY + '-photos', JSON.stringify(slotData));
+  } catch { /* storage full or blocked: answers just aren't saved */ }
+}
+function restoreProgress() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { return 0; }
+  if (!saved || !saved.fields) return 0;
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(f => {
+    if (!(f.name in saved.fields)) return;
+    if (f.type === 'checkbox') f.checked = saved.fields[f.name].includes(f.value);
+    else if (f.type !== 'file') f.value = saved.fields[f.name];
+  });
+  try { Object.assign(slotData, JSON.parse(localStorage.getItem(SAVE_KEY + '-photos')) || {}); } catch {}
+  renderSlots();
+  setSizeExamples();
+  const note = $('#savedNote');
+  note.textContent = 'Welcome back. Your earlier answers have been kept. ';
+  const fresh = el('button', null, 'Start again');
+  fresh.type = 'button';
+  fresh.addEventListener('click', () => { clearProgress(); location.reload(); });
+  note.append(fresh);
+  return Math.min(saved.step || 0, panels.length - 1);
+}
+function clearProgress() {
+  try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY + '-photos'); } catch {}
+}
+form.addEventListener('input', saveProgress);
+form.addEventListener('change', saveProgress);
+
 /* ---- Collect and send ---- */
 function collect() {
   const fd = new FormData(form);
   const out = {};
   for (const [key, value] of fd.entries()) {
-    if (typeof value !== 'string' || key.startsWith('row_') || key === 'cf-turnstile-response') continue;
+    if (typeof value !== 'string' || key === 'cf-turnstile-response') continue;
     out[key] = value.trim();
   }
   out.body_shape = fd.getAll('body_shape').join(', ');
   out.turnstile = fd.get('cf-turnstile-response') || '';
-  out.sizes = $$('#sizeRows tr').map(tr => {
-    const v = n => tr.querySelector(`[name=row_${n}]`).value.trim();
-    return { retailer: v('retailer'), top: v('top'), bottoms: v('bottoms'), shoe: v('shoe') };
-  }).filter(r => r.retailer || r.top || r.bottoms || r.shoe);
   out.photos = SLOTS.map(sl => slotData[sl.key]).filter(Boolean);
   return out;
-}
-
-/* Progress overlay: the upload takes a while, so show that it is working. */
-function startSending() {
-  const box = $('#sending'), bar = $('#sendBar'), msg = $('#sendMsg');
-  const steps = [[0, 8, 'Uploading'], [6000, 45, 'Saving your answers'], [12000, 70, 'Filing your photos'], [20000, 88, 'Nearly there']];
-  const warn = e => { e.preventDefault(); e.returnValue = ''; };
-  window.addEventListener('beforeunload', warn);
-  box.classList.add('on');
-  const timers = steps.map(([t, w, m]) => setTimeout(() => { bar.style.width = w + '%'; msg.textContent = m; }, t));
-  return ok => {
-    timers.forEach(clearTimeout);
-    window.removeEventListener('beforeunload', warn);
-    if (ok) { bar.style.width = '100%'; msg.textContent = 'Done'; }
-    setTimeout(() => box.classList.remove('on'), ok ? 400 : 0);
-  };
 }
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   errorBox.textContent = '';
 
-  if (DESIGN_MODE) { return setDone(true); } // design mode: don't send
+  if (DESIGN_MODE) { $('#ref').textContent = 'SQ-DESIGN'; return setDone(true); } // design mode: don't send
 
   for (let i = 0; i < panels.length; i++) {
     const bad = firstInvalid(i);
     if (bad) { show(i); return bad.reportValidity(); }
   }
+  if (!slotData.front) {
+    show(3);
+    errorBox.textContent = 'Please add your full-length photo facing the camera (photo 2).';
+    return;
+  }
 
   const btn = $('#submitBtn');
   btn.disabled = true;
   btn.textContent = 'Sending…';
-  const stopSending = startSending();
 
   try {
     const res = await fetch(ENDPOINT, {
@@ -704,11 +671,10 @@ form.addEventListener('submit', async e => {
     });
     const out = await res.json();
     if (!out.ok) throw new Error(out.error);
-    stopSending(true);
-    clearSaved();
+    $('#ref').textContent = out.reference;
+    clearProgress();
     setDone(true);
   } catch (err) {
-    stopSending(false);
     errorBox.textContent = err.message || 'Something went wrong. Please try again.';
     if (window.turnstile) turnstile.reset();
     btn.disabled = false;
@@ -728,11 +694,11 @@ if (DESIGN_MODE) {
     bar.append(b);
   };
   [0, 1, 2, 3].forEach(i => go(String(i + 1), () => { setDone(false); show(i); }));
-  go('Thanks', () => { setDone(true); });
+  go('Thanks', () => { $('#ref').textContent = 'SQ-DESIGN'; setDone(true); });
   document.body.append(bar);
 }
 
-if (step === 0 || step === undefined) show(0, false);
+show(restoreProgress(), false);
 </script>
 </body>
 </html>
