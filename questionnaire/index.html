@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Style questionnaire for clients of SN Personal Styling.">
+<meta name="description" content="Styling questionnaire for clients of SN Personal Styling.">
 <meta name="theme-color" content="#F4EEE6">
-<title>Style questionnaire · SN Personal Styling</title>
+<title>Styling questionnaire · SN Personal Styling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&family=Archivo:wght@300..400&family=Tenor+Sans&display=swap" rel="stylesheet">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
   :root{
     --cream:#F4EEE6; --paper:#FBF8F3; --taupe:#8C7565; --taupe-soft:#D8CBBD; --line:#CDBFB0;
@@ -131,7 +130,6 @@
   .replyto:empty{display:none}
   .replyto button{background:none;border:0;padding:0 0 0 6px;font:300 13px Archivo,sans-serif;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .done .sent-to{margin-top:14px;font-size:14px}
-  .done .ref{margin-top:28px}
   .done a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
   .error{color:var(--danger);font-size:14px;min-height:1.4em;margin:18px 0 0;text-align:center}
   .cf{margin-top:26px;display:flex;justify-content:center}
@@ -141,7 +139,6 @@
   .done{text-align:center;background:var(--paper);border:1px solid var(--taupe-soft);padding:64px 32px}
   .done h2{font-size:38px;margin-bottom:14px}
   .done p{color:var(--muted);max-width:420px;margin:0 auto}
-  .ref{margin-top:28px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
 
   @media (max-width:600px){
     h1{font-size:38px}
@@ -157,7 +154,7 @@
 <body>
 <main class="wrap">
   <div class="mono"><i>SN</i><span>Personal styling</span></div>
-  <h1>Style <em>questionnaire</em></h1>
+  <h1>Styling <em>questionnaire</em></h1>
   <p class="intro" id="intro">This is the starting point for me to get to know you and what we can achieve together for you. More detail will help me to help you the most. But if there's anything you find too personal, that's fine, leave it out. I'm not here to judge, only to help you. And if you're unsure what to put for anything, we can amend it later together.</p>
 
   <p class="saved-note" id="savedNote">Your answers save on this device as you go, so you can come back and finish later.</p>
@@ -356,7 +353,7 @@
         <span>I agree that Stephanie Naughton Personal Styling can store my answers and photos to prepare my styling. I know I can ask for them to be deleted at any time.&nbsp;<span class="req">*</span></span>
       </label>
 
-      <div class="cf"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGHMKv6KU__BsyzP" data-theme="light"></div></div>
+      <div class="cf" id="turnstile"></div>
 
       <p class="replyto" id="replyTo"></p>
       <p class="error" id="error" role="alert"></p>
@@ -373,13 +370,13 @@
     <p>Your questionnaire has arrived. I'll review it and be in touch soon.</p>
     <p class="sent-to" id="sentTo"></p>
     <p class="sent-to">If you haven't heard from me within 3 working days, please email me at <a href="mailto:stephanie@stephanienaughtonpersonalstyling.com">stephanie@stephanienaughtonpersonalstyling.com</a>, just in case my reply has gone astray.</p>
-    <p class="ref">Reference <span id="ref"></span></p>
   </section>
 </main>
 
 <script>
 /* ---- Configuration: paste your values here ---- */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyRMBD4GlLf6V-8065fbtPEXuG-RuWmHWffKl_FFzYqTGz4ZWEP4hbS7SL42laqENIl/exec';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGHMKv6KU__BsyzP';
 /* TEMPORARY, for design only: adds a bar for jumping between steps and stops the form sending.
    Set to false before the site goes live. */
 const DESIGN_MODE = false;
@@ -647,7 +644,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   errorBox.textContent = '';
 
-  if (DESIGN_MODE) { $('#ref').textContent = 'SQ-DESIGN'; return setDone(true); } // design mode: don't send
+  if (DESIGN_MODE) return setDone(true); // design mode: don't send
 
   for (let i = 0; i < panels.length; i++) {
     const bad = firstInvalid(i);
@@ -671,7 +668,6 @@ form.addEventListener('submit', async e => {
     });
     const out = await res.json();
     if (!out.ok) throw new Error(out.error);
-    $('#ref').textContent = out.reference;
     clearProgress();
     setDone(true);
   } catch (err) {
@@ -694,11 +690,20 @@ if (DESIGN_MODE) {
     bar.append(b);
   };
   [0, 1, 2, 3].forEach(i => go(String(i + 1), () => { setDone(false); show(i); }));
-  go('Thanks', () => { $('#ref').textContent = 'SQ-DESIGN'; setDone(true); });
+  go('Thanks', () => setDone(true));
   document.body.append(bar);
 }
 
 show(restoreProgress(), false);
+
+/* ---- Spam check (Cloudflare Turnstile): only loads once a real site key is pasted in above ---- */
+if (!TURNSTILE_SITE_KEY.startsWith('REPLACE')) {
+  window.onTurnstileLoad = () => turnstile.render('#turnstile', { sitekey: TURNSTILE_SITE_KEY, theme: 'light' });
+  const ts = document.createElement('script');
+  ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+  ts.async = true;
+  document.head.append(ts);
+}
 </script>
 </body>
 </html>
