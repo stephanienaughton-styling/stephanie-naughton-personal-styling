@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Styling questionnaire for clients of SN Personal Styling.">
+<meta name="theme-color" content="#F4EEE6">
+<title>Styling questionnaire · SN Personal Styling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&family=Archivo:wght@300..400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EEE6; --paper:#FBF8F3; --taupe:#8C7565; --taupe-soft:#D8CBBD; --line:#CDBFB0;
+    --ink:#3B302A; --muted:#7D6E63; --tape:#6B4F40; --danger:#8A3B2E;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:660px;margin:0 auto;padding:56px 20px 88px}
+  .mono{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 36px}
+  .mono i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0.5px solid var(--taupe);font-family:'Tenor Sans',serif;font-style:normal;font-size:12px;letter-spacing:.12em}
+  .mono span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+  h1,h2{font-family:Newsreader,Georgia,serif;font-weight:300;margin:0}
+  h1{font-size:46px;line-height:1.08;text-align:center;margin-bottom:14px}
+  h1 em,h2 em{font-style:italic}
+  .intro{text-align:center;color:var(--muted);max-width:470px;margin:0 auto 40px;font-size:15px}
+  .progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .progress span{height:2px;background:var(--taupe-soft);transition:background .3s}
+  .progress span.on{background:var(--taupe)}
+  .saved-note{font-size:13px;color:var(--muted);text-align:center;margin:18px auto 32px;max-width:470px}
+  .intro:not([hidden]) + .saved-note{margin-top:-22px}
+  .saved-note button{background:none;border:0;padding:0;font:inherit;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .step-count{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+  .panel{background:var(--paper);border:1px solid var(--taupe-soft);padding:44px 40px}
+  h2{font-size:32px;line-height:1.15;margin-bottom:24px}
+  .lede{color:var(--muted);margin:-12px 0 30px;font-size:15px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+  .grid > div:not(.full){display:flex;flex-direction:column;justify-content:flex-end}
+  .full{grid-column:1/-1}
+  label,.label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);margin-bottom:2px}
+  .req{color:var(--taupe)}
+  input[type=text],input[type=email],input[type=tel],input[type=number]{
+    width:100%;height:38px;padding:6px 0;border:0;border-bottom:1px solid var(--taupe-soft);background:transparent;
+    font:inherit;font-size:16px;color:var(--ink);border-radius:0;transition:border-color .2s, box-shadow .2s
+  }
+  select{width:100%;height:38px;padding:6px 24px 6px 0;border:0;border-bottom:1px solid var(--taupe-soft);border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238C7565'/%3E%3C/svg%3E") no-repeat right 4px center;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+  select:focus{outline:none;border-color:var(--ink);box-shadow:0 1px 0 0 var(--ink)}
+  textarea{width:100%;min-height:100px;padding:12px;border:1px solid var(--taupe-soft);background:transparent;font:inherit;font-size:16px;color:var(--ink);border-radius:0;resize:vertical;transition:border-color .2s}
+  input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+  input:focus{box-shadow:0 1px 0 0 var(--ink)}
+  input::placeholder,textarea::placeholder{color:#B3A599}
+  #emailHint:empty{display:none}
+  #emailHint button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .hint{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.5;text-transform:none;letter-spacing:0}
+
+  /* long question labels read as serif, not small caps */
+  .qs label,.qs .label{font:300 18px/1.35 Newsreader,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:8px}
+  .qs .req{color:var(--taupe)}
+  .qs .hint{margin:-2px 0 12px}
+  .qs .hint.gap{margin-bottom:14px}
+  .qs .hint.flush{margin-top:0}
+  .mset{margin-top:28px}
+  .block{margin-top:36px}
+
+  /* body shape cards */
+  .shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  label.shape{position:relative;display:block;font:400 16px/1.6 Archivo,system-ui,sans-serif;border:1px solid var(--taupe-soft);background:transparent;padding:18px 10px 16px;text-align:center;cursor:pointer;transition:all .2s;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+  .shape input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .shape .name{font-family:Newsreader,serif;font-size:21px;font-style:italic;display:block}
+  .shape small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .shape svg{display:block;width:34px;height:54px;margin:0 auto 10px;color:var(--taupe);transition:color .2s}
+  .shape:has(input:checked) svg{color:#fff}
+  .shape:hover{border-color:var(--taupe)}
+  .shape:has(input:checked){background:var(--taupe);border-color:var(--taupe);color:#fff}
+  .shape:has(input:checked) small{color:rgba(255,255,255,.85)}
+  .shape:has(input:focus-visible){outline:2px solid var(--taupe);outline-offset:2px}
+
+
+  /* measurement diagram: figure with the four inputs beside it */
+  .dgwrap{margin:6px auto 0}
+  .dg{position:relative;width:340px;height:384px;transform-origin:0 0}
+  .dg svg{position:absolute;left:0;top:0;width:340px;height:384px}
+  .dg .tp{transition:opacity .2s}
+  .rw-col{position:absolute;left:230px;right:0;top:0;display:flex;flex-direction:column;gap:0}
+  .rw{height:88px}
+  #r-shoulder{height:120px}
+  #r-shoulder .rn{min-height:64px}
+  .rw label{display:flex;align-items:flex-end;gap:.35em;height:26px;margin-bottom:0;font-size:10.5px;letter-spacing:.1em;line-height:1.25}
+  .rw input{height:30px;padding:2px 0}
+  .rw .rn{display:block;min-height:32px;margin-top:0;line-height:1.25;font:italic 300 13px Newsreader,Georgia,serif;color:var(--muted);text-transform:none;letter-spacing:0}
+  .mhead{max-width:340px;margin:0 auto 10px}
+  .mhead .mt{display:block;font:300 18px/1.35 Newsreader,Georgia,serif;color:var(--ink)}
+  .mhead .ms{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .mhead .ms + .ms{margin-top:8px}
+  .mhead .nt{background:none;border:0;padding:0;font:inherit;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .mhead .tip{font:italic 300 15px/1.45 Newsreader,Georgia,serif;color:var(--ink);border-left:2px solid var(--taupe-soft);padding-left:10px}
+
+  /* photos */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .slots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+  .slot{position:relative;display:block;min-height:250px;border:1px dashed var(--taupe);background:transparent;cursor:pointer;overflow:hidden;text-align:center;text-transform:none;letter-spacing:0;color:var(--ink);margin:0;transition:background .2s}
+  .slot:hover,.slot:focus-within{background:#FDFAF5}
+  .slot .in{position:relative;display:flex;flex-direction:column;align-items:center;min-height:250px;padding:22px 10px 18px}
+  .slot .num{font:300 13px Archivo,sans-serif;letter-spacing:.14em;color:var(--taupe)}
+  .slot .t{font:italic 300 21px/1.2 Newsreader,Georgia,serif;margin-top:6px}
+  .slot .sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .slot .add{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-top:auto;padding-top:12px}
+  .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .slot.filled{border-style:solid;border-color:var(--taupe-soft)}
+  .slot .cap{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:rgba(251,248,243,.92);font:300 12.5px Archivo,sans-serif;color:var(--ink)}
+  .slot button{position:absolute;top:6px;right:6px;width:28px;height:28px;border:none;border-radius:50%;background:rgba(251,248,243,.95);color:var(--ink);cursor:pointer;font-size:16px;line-height:28px;padding:0;z-index:2}
+  @media(min-width:760px){.slots{grid-template-columns:repeat(4,1fr)}}
+  .photoinfo{background:var(--cream);border-left:2px solid var(--taupe);padding:18px 20px 12px;margin:4px 0 0}
+  .photoinfo .pi-title{margin:0 0 10px;font:italic 300 20px/1.3 Newsreader,Georgia,serif;color:var(--ink)}
+  .photoinfo ul{list-style:none;padding:0;margin:0}
+  .photoinfo li{position:relative;padding-left:18px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+  .photoinfo li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:1px;background:var(--ink)}
+
+  label.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin-top:28px;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .consent input{margin-top:5px;accent-color:var(--taupe);width:16px;height:16px;flex:none}
+
+  .buttons{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:12px}
+  .btn{font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:opacity .2s}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+  .replyto{margin:26px 0 0;text-align:center;font:italic 300 16px/1.5 Newsreader,Georgia,serif;color:var(--ink)}
+  .replyto:empty{display:none}
+  .replyto button{background:none;border:0;padding:0 0 0 6px;font:300 13px Archivo,sans-serif;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .done .sent-to{margin-top:14px;font-size:14px}
+  .done a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
+  .error{color:var(--danger);font-size:14px;min-height:1.4em;margin:18px 0 0;text-align:center}
+  .cf{margin-top:26px;display:flex;justify-content:center}
+
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+  .done{text-align:center;background:var(--paper);border:1px solid var(--taupe-soft);padding:64px 32px}
+  .done h2{font-size:38px;margin-bottom:14px}
+  .done p{color:var(--muted);max-width:420px;margin:0 auto}
+
+  @media (max-width:600px){
+    h1{font-size:38px}
+    .panel{padding:30px 22px}
+    .grid{grid-template-columns:1fr}
+    .grid.two{grid-template-columns:1fr 1fr;gap:14px 18px}
+    .shapes{grid-template-columns:repeat(2,1fr)}
+    .buttons{flex-direction:column-reverse;align-items:stretch}
+    .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="mono"><i>SN</i><span>Personal styling</span></div>
+  <h1>Styling <em>questionnaire</em></h1>
+  <p class="intro" id="intro">This is the starting point for me to get to know you and what we can achieve together for you. More detail will help me to help you the most. But if there's anything you find too personal, that's fine, leave it out. I'm not here to judge, only to help you. And if you're unsure what to put for anything, we can amend it later together.</p>
+
+  <p class="saved-note" id="savedNote">Your answers save on this device as you go, so you can come back and finish later.</p>
+  <div class="progress" id="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <p class="step-count" id="stepCount">Step 1 of 4</p>
+
+  <form id="intake" novalidate>
+    <!-- Honeypot: hidden from people, filled in by bots -->
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- STEP 1: CONTACT -->
+    <section class="panel step" data-step="0">
+      <div class="grid">
+        <div class="full">
+          <label for="name">Name&nbsp;<span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="full">
+          <label for="email">Email&nbsp;<span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailHint">
+          <p class="hint" id="emailHint" aria-live="polite"></p>
+        </div>
+        <div class="full">
+          <label for="alt_contact">Phone or social media</label>
+          <input type="text" id="alt_contact" name="alt_contact" autocomplete="off" placeholder="e.g. +44 7700 900123 or @yourname on Instagram">
+          <p class="hint">A phone number (with your country code) or any social media handle, just in case I can't reach you by email.</p>
+        </div>
+      </div>
+      <div class="buttons">
+        <span></span>
+        <button type="button" class="btn" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: PERSONAL INFORMATION -->
+    <section class="panel step" data-step="1" hidden>
+      <h2>To help me identify <em>your shape</em>&hellip;</h2>
+      <p class="lede">Just to help me in identifying your shape, I am asking for some size details in this section.</p>
+      <div class="grid two">
+        <div>
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="16" max="120" inputmode="numeric">
+        </div>
+        <div>
+          <label for="height_cm">Height (cm)</label>
+          <input type="number" id="height_cm" name="height_cm" min="100" max="230" step="0.1" inputmode="decimal">
+        </div>
+        <div class="full">
+          <label for="size_system">Your sizes below are</label>
+          <select id="size_system" name="size_system">
+            <option value="" selected></option>
+            <option value="UK">UK sizes</option>
+            <option value="US">US sizes</option>
+            <option value="EU">European sizes</option>
+            <option value="AU/NZ">Australian / NZ sizes</option>
+            <option value="Other">Other (please say in the boxes)</option>
+          </select>
+        </div>
+        <div>
+          <label for="bra_size">Bra size</label>
+          <input type="text" id="bra_size" name="bra_size">
+        </div>
+        <div>
+          <label for="shoe_size">Shoe size</label>
+          <input type="text" id="shoe_size" name="shoe_size">
+        </div>
+        <div>
+          <label for="dress_top">Usual size: Tops</label>
+          <input type="text" id="dress_top" name="dress_top">
+        </div>
+        <div>
+          <label for="dress_bottoms">Usual size: Bottoms</label>
+          <input type="text" id="dress_bottoms" name="dress_bottoms">
+        </div>
+      </div>
+
+      <div class="mset">
+        <div class="mhead"><span class="mt">Measurements</span><span class="ms">Using a soft tape measure, measure all the way round each part of your body in centimetres (cm). Keep the tape level and snug, but not tight.</span><span class="ms"><button type="button" class="nt" id="noTape" aria-expanded="false" aria-controls="noTapeTip">No soft tape measure?</button></span><span class="ms tip" id="noTapeTip" hidden>Use a piece of string instead. Wrap it round, mark where it meets, then measure the string against a ruler.</span></div>
+        <div class="dgwrap">
+          <div class="dg">
+            <svg role="img" aria-label="Front-view figure with four measuring tapes all the way round: shoulders, bust, waist and hips"><g transform="translate(-170,-5) scale(0.9)"><path fill="#FBF8F3" stroke="#CDBFB0" stroke-width="0.8" d="M285,96 L285,113 C264,115 238,117 233,134 L227,160 Q221,200 221,215 L223,276 Q222,296 231,298 Q240,299 240,285 L240,276 L241,215 Q243,180 248,148 C241,164 240,184 256,187 Q262,200 265,216 Q250,238 245,256 Q241,276 248,306 L266,450 L294,450 L300,308 L306,450 L334,450 L352,306 Q359,276 355,256 Q350,238 335,216 Q338,200 344,187 C360,184 359,164 352,148 Q357,180 359,215 L360,276 L360,285 Q360,299 369,298 Q378,296 377,276 L379,215 Q379,200 373,160 L367,134 C362,117 336,115 315,113 L315,96 Z"/><path d="M248,148 C241,164 240,184 256,187 L264,187 L264,148 Z M352,148 C359,164 360,184 344,187 L336,187 L336,148 Z" fill="#FBF8F3"/><path d="M248,148 C241,164 240,184 256,187 M352,148 C359,164 360,184 344,187" fill="none" stroke="#CDBFB0" stroke-width="0.8"/><ellipse cx="300" cy="68" rx="27" ry="33" fill="#FBF8F3" stroke="#CDBFB0" stroke-width="0.8"/><g class="tp" id="t-shoulder"><path d="M233,132 A67,6 0 0 1 367,132" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M233,132 A67,6 0 0 0 367,132" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(330.1,137.4) rotate(-2.6)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(269.9,126.6) rotate(177.4)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tp" id="t-bust"><path d="M241,174 A59,7 0 0 1 359,174" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M241,174 A59,7 0 0 0 359,174" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(326.6,180.3) rotate(-3.4)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(273.4,167.7) rotate(176.6)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tp" id="t-waist"><path d="M265,216 A35,6 0 0 1 335,216" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M265,216 A35,6 0 0 0 335,216" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(315.8,221.4) rotate(-4.9)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(284.2,210.6) rotate(175.1)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g><g class="tp" id="t-hips"><path d="M242,270 A58,8 0 0 1 358,270" fill="none" stroke="#6B4F40" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/><path d="M242,270 A58,8 0 0 0 358,270" fill="none" stroke="#6B4F40" stroke-width="2"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(326.1,277.1) rotate(-4.0)" fill="none" stroke="#6B4F40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,-3.5 L3,0 L-3,3.5" transform="translate(273.9,262.9) rotate(176.0)" fill="none" stroke="#6B4F40" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round"/></g></g><g stroke="#CDBFB0" stroke-width="0.7"><line x1="161" y1="114" x2="226" y2="105"/><line x1="153" y1="152" x2="226" y2="193"/><line x1="132" y1="189" x2="226" y2="281"/><line x1="152" y1="238" x2="226" y2="369"/></g></svg>
+            <div class="rw-col">
+              <div class="rw" id="r-shoulder">
+                <label for="shoulder_cm">Shoulders</label>
+                <span class="rn">the topmost part of your upper arms, without the tape slipping up</span>
+                <input type="number" id="shoulder_cm" name="shoulder_cm" min="60" max="200" step="0.1" inputmode="decimal">
+              </div>
+              <div class="rw" id="r-bust">
+                <label for="bust_cm">Bust</label>
+                <span class="rn">fullest part of your bust</span>
+                <input type="number" id="bust_cm" name="bust_cm" min="50" max="200" step="0.1" inputmode="decimal">
+              </div>
+              <div class="rw" id="r-waist">
+                <label for="waist_cm">Waist</label>
+                <span class="rn">narrowest part of your waist</span>
+                <input type="number" id="waist_cm" name="waist_cm" min="40" max="200" step="0.1" inputmode="decimal">
+              </div>
+              <div class="rw" id="r-hips">
+                <label for="hips_cm">Hips</label>
+                <span class="rn">fullest part of your hips</span>
+                <input type="number" id="hips_cm" name="hips_cm" min="50" max="200" step="0.1" inputmode="decimal">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qs block">
+        <span class="label" id="shapeLabel">What body shape do you believe yourself to be?</span>
+        <p class="hint gap">Most people are a mixture of at least 2 shapes. Select all the ones that you believe are relevant to you.</p>
+        <div class="shapes" role="group" aria-labelledby="shapeLabel">
+          <label class="shape"><input type="checkbox" name="body_shape" value="Pear"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16,12 Q12,14 12,19 Q14,28 14,31 Q8,37 8,44 L10,58 L30,58 L32,44 Q32,37 26,31 Q26,28 28,19 Q28,14 24,12 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span class="name">Pear</span><small>Narrower shoulders, fuller hips</small></label>
+          <label class="shape"><input type="checkbox" name="body_shape" value="Apple"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16,12 Q10,14 10,19 Q9,28 9,31 Q11,37 11,44 L13,58 L27,58 L29,44 Q29,37 31,31 Q31,28 30,19 Q30,14 24,12 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span class="name">Apple</span><small>Fuller through the middle</small></label>
+          <label class="shape"><input type="checkbox" name="body_shape" value="Hourglass"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16,12 Q10,14 10,19 Q14,28 14,31 Q10,37 10,44 L12,58 L28,58 L30,44 Q30,37 26,31 Q26,28 30,19 Q30,14 24,12 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span class="name">Hourglass</span><small>Balanced, defined waist</small></label>
+          <label class="shape"><input type="checkbox" name="body_shape" value="Rectangle"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16,12 Q11,14 11,19 Q11.5,28 11.5,31 Q11,37 11,44 L13,58 L27,58 L29,44 Q29,37 28.5,31 Q28.5,28 29,19 Q29,14 24,12 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span class="name">Rectangle</span><small>Even shoulders, hips and waist</small></label>
+          <label class="shape"><input type="checkbox" name="body_shape" value="Strawberry"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16,12 Q7,14 7,19 Q12,28 12,31 Q12,37 12,44 L14,58 L26,58 L28,44 Q28,37 28,31 Q28,28 33,19 Q33,14 24,12 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span class="name">Strawberry</span><small>Broader shoulders, slimmer hips</small></label>
+          <label class="shape"><input type="checkbox" name="body_shape" value="Not sure"><svg viewBox="0 0 40 60" aria-hidden="true"><circle cx="20" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/><path d="M16,12 Q11,14 11,19 Q11.5,28 11.5,31 Q11,37 11,44 L13,58 L27,58 L29,44 Q29,37 28.5,31 Q28.5,28 29,19 Q29,14 24,12 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-dasharray="2 2"/></svg><span class="name">Not sure</span><small>That's fine, I can help</small></label>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn ghost" data-back>Back</button>
+        <button type="button" class="btn" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: YOUR STYLE -->
+    <section class="panel step qs" data-step="2" hidden>
+      <h2>A little about your style situation and goals&hellip;</h2>
+      <p class="lede">It'll help me if you can give lots of details. The more detail, the more helpful. If you're not sure what to say, simply do your best and we'll work through it together later.</p>
+      <div class="grid">
+        <div class="full">
+          <label for="shopping_difficulties">What if any difficulties do you find when buying clothes for yourself?</label>
+          <textarea id="shopping_difficulties" name="shopping_difficulties"></textarea>
+        </div>
+        <div class="full">
+          <label for="weight_gain"><em>If</em> you put on weight, where does it usually go?</label>
+          <textarea id="weight_gain" name="weight_gain"></textarea>
+        </div>
+        <div class="full">
+          <label for="conscious_areas">What if any areas of your body are you conscious of?</label>
+          <textarea id="conscious_areas" name="conscious_areas"></textarea>
+        </div>
+        <div class="full">
+          <label for="hard_to_dress">What if any areas of your body do you struggle to dress?</label>
+          <textarea id="hard_to_dress" name="hard_to_dress"></textarea>
+        </div>
+        <div class="full">
+          <label for="shops">Which shops do you like and/or generally shop in? And, does the size differ for you in any of these shops?</label>
+          <textarea id="shops" name="shops"></textarea>
+        </div>
+        <div class="full">
+          <label for="style_now">How would you describe your current style versus the style you're hoping to achieve?</label>
+          <textarea id="style_now" name="style_now"></textarea>
+        </div>
+        <div class="full">
+          <label for="lifestyle">What is your current lifestyle situation?</label>
+          <p class="hint">If you need clothes for work, please give details of the type of work wardrobe needed, e.g. suits, smart casual, jeans. If you are running around after little ones, standing on the side of a rugby pitch or retired, please let me know.</p>
+          <textarea id="lifestyle" name="lifestyle"></textarea>
+        </div>
+        <div class="full">
+          <label for="style_icons">Are there any style icons, celebrities or influencers whose style you admire?</label>
+          <textarea id="style_icons" name="style_icons"></textarea>
+        </div>
+        <div class="full">
+          <label for="wardrobe_focus">Which part of your wardrobe would you most like help with?</label>
+          <textarea id="wardrobe_focus" name="wardrobe_focus"></textarea>
+        </div>
+        <div class="full">
+          <label for="goal">What is your goal in regards to personal styling? What are you hoping to achieve?</label>
+          <textarea id="goal" name="goal"></textarea>
+        </div>
+      </div>
+      <div class="buttons">
+        <button type="button" class="btn ghost" data-back>Back</button>
+        <button type="button" class="btn" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: PHOTOS & SEND -->
+    <section class="panel step" data-step="3" hidden>
+      <h2>Photos <em>&amp; send</em></h2>
+      <div class="photoinfo">
+        <p class="pi-title">A few things that help me</p>
+        <ul>
+          <li>If you can, find a spot with natural daylight and a plain background.</li>
+          <li>Please avoid dark clothing. Fitted, light-coloured clothes are best, but not compressive gym wear.</li>
+          <li>Hold your phone upright and level, not tilted up or down, ideally in 3:4, and stand far enough back for me to see you from head to toe.</li>
+          <li>A timer on your phone works well, or ask someone to take them for you.</li>
+        </ul>
+      </div>
+      <div class="slots" id="slots"></div>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required>
+        <span>I agree that Stephanie Naughton Personal Styling can store my answers and photos to prepare my styling. I know I can ask for them to be deleted at any time.&nbsp;<span class="req">*</span></span>
+      </label>
+
+      <div class="cf" id="turnstile"></div>
+
+      <p class="replyto" id="replyTo"></p>
+      <p class="error" id="error" role="alert"></p>
+
+      <div class="buttons">
+        <button type="button" class="btn ghost" data-back>Back</button>
+        <button type="submit" class="btn" id="submitBtn">Send questionnaire</button>
+      </div>
+    </section>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <h2>Thank <em>you</em></h2>
+    <p>Your questionnaire has arrived. I'll review it and be in touch soon.</p>
+    <p class="sent-to" id="sentTo"></p>
+    <p class="sent-to">If you haven't heard from me within 3 working days, please email me at <a href="mailto:stephanie@stephanienaughtonpersonalstyling.com">stephanie@stephanienaughtonpersonalstyling.com</a>, just in case my reply has gone astray.</p>
+  </section>
+</main>
+
+<script>
+/* ---- Configuration: paste your values here ---- */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyRMBD4GlLf6V-8065fbtPEXuG-RuWmHWffKl_FFzYqTGz4ZWEP4hbS7SL42laqENIl/exec';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGHMKv6KU__BsyzP';
+/* TEMPORARY, for design only: adds a bar for jumping between steps and stops the form sending.
+   Set to false before the site goes live. */
+const DESIGN_MODE = false;
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const form = $('#intake');
+const panels = $$('.step');
+const bars = $$('#progress span');
+const errorBox = $('#error');
+let step = 0;
+
+/* ---- Steps ---- */
+function show(i, scroll = true) {
+  step = i;
+  panels.forEach((p, k) => p.hidden = k !== i);
+  bars.forEach((b, k) => b.classList.toggle('on', k <= i));
+  $('#stepCount').textContent = `Step ${i + 1} of ${panels.length}`;
+  $('#intro').hidden = i !== 0;
+  errorBox.textContent = '';
+  fitDiagram();
+  if (i === panels.length - 1) showReplyTo();
+  saveProgress();
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showReplyTo() {
+  const box = $('#replyTo'), email = $('#email').value.trim();
+  box.textContent = '';
+  if (!email) return;
+  const change = el('button', null, 'Change');
+  change.type = 'button';
+  change.addEventListener('click', () => { show(0); $('#email').focus(); });
+  box.append(`I'll reply to ${email}`, change);
+}
+
+function setDone(done) {
+  $('#savedNote').hidden = done;
+  const email = $('#email').value.trim();
+  $('#sentTo').textContent = email
+    ? `I've sent a confirmation to ${email}. My emails come from @stephanienaughtonpersonalstyling.com, so if it hasn't arrived in a few minutes, please check your spam folder and mark it as "not spam". That way my reply will reach you too.`
+    : '';
+  form.hidden = done;
+  $('#progress').hidden = done;
+  $('#stepCount').hidden = done;
+  $('#done').hidden = !done;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function firstInvalid(i) {
+  return [...panels[i].querySelectorAll('input,textarea')].find(el => !el.checkValidity()) || null;
+}
+
+$$('[data-next]').forEach(btn => btn.addEventListener('click', () => {
+  const bad = firstInvalid(step);
+  if (bad && !DESIGN_MODE) return bad.reportValidity();
+  show(step + 1);
+}));
+$$('[data-back]').forEach(btn => btn.addEventListener('click', () => show(step - 1)));
+
+/* ---- Measurement diagram: scale to fit narrow screens ---- */
+const DG_W = 340, DG_H = 384;
+function fitDiagram() {
+  $$('.dgwrap').forEach(wrap => {
+    const room = wrap.parentElement.clientWidth;
+    if (!room) return; // step is hidden; runs again when it is shown
+    const sc = Math.min(1, room / DG_W);
+    wrap.firstElementChild.style.transform = `scale(${sc})`;
+    wrap.style.width = DG_W * sc + 'px';
+    wrap.style.height = DG_H * sc + 'px';
+  });
+}
+window.addEventListener('resize', fitDiagram);
+
+/* ---- "If you don't have one?" tape tip ---- */
+$('#noTape').addEventListener('click', e => {
+  const tip = $('#noTapeTip'), open = tip.hidden;
+  tip.hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', open);
+});
+
+/* ---- Body shapes: pick several; "Not sure" stands alone ---- */
+const shapeBoxes = $$('input[name=body_shape]');
+shapeBoxes.forEach(cb => cb.addEventListener('change', () => {
+  if (!cb.checked) return;
+  shapeBoxes.forEach(o => {
+    if (o !== cb && (cb.value === 'Not sure' || o.value === 'Not sure')) o.checked = false;
+  });
+}));
+
+/* ---- Size examples follow the chosen sizing system ---- */
+const SIZE_EXAMPLES = {
+  'UK':    ['38DD', '6', '16', '18'],
+  'US':    ['38DD', '8.5', '14', '16'],
+  'EU':    ['85E', '39', '44', '46'],
+  'AU/NZ': ['16DD', '7.5', '16', '18'],
+  'Other': ['UK 38DD', 'EU 39', 'US 14', 'UK 18'],
+};
+function setSizeExamples() {
+  const ex = SIZE_EXAMPLES[$('#size_system').value] || SIZE_EXAMPLES.UK;
+  ['#bra_size', '#shoe_size', '#dress_top', '#dress_bottoms'].forEach((id, i) => $(id).placeholder = `e.g. ${ex[i]}`);
+}
+$('#size_system').addEventListener('change', setSizeExamples);
+setSizeExamples();
+
+/* ---- Email: catch common domain typos (e.g. gmial.com) ---- */
+const DOMAINS = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 'outlook.com', 'live.com', 'live.co.uk',
+  'icloud.com', 'me.com', 'yahoo.com', 'yahoo.co.uk', 'aol.com', 'btinternet.com', 'sky.com', 'virginmedia.com', 'protonmail.com'];
+function editDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function checkEmail() {
+  const input = $('#email'), hint = $('#emailHint');
+  hint.textContent = '';
+  const [user, domain] = input.value.trim().toLowerCase().split('@');
+  if (!user || !domain || DOMAINS.includes(domain)) return;
+  const best = DOMAINS.map(d => [d, editDistance(domain, d)]).sort((a, b) => a[1] - b[1])[0];
+  if (best[1] > 2) return;
+  const fix = `${user}@${best[0]}`;
+  const btn = el('button', null, fix);
+  btn.type = 'button';
+  btn.addEventListener('click', () => { input.value = fix; hint.textContent = ''; });
+  hint.append('Did you mean ', btn, '?');
+}
+$('#email').addEventListener('blur', checkEmail);
+
+/* ---- Photos: one per slot, resized in the browser so uploads stay quick ---- */
+const SLOTS = [
+  { key: 'headshot', title: 'Headshot', sub: 'Your face only, no filter' },
+  { key: 'front', title: 'Full length', required: true, sub: 'Facing the camera, feet together or slightly apart, arms relaxed down by your sides, a little away from your body' },
+  { key: 'side', title: 'Side', sub: 'Full length, from the side. Feet together, standing straight, arms down by your sides' },
+  { key: 'back', title: 'Back', sub: 'Full length, from the back. Standing straight, arms down by your sides. Optional' },
+];
+const slotData = {};
+
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); } finally { URL.revokeObjectURL(url); }
+  const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(img.naturalWidth * scale);
+  canvas.height = Math.round(img.naturalHeight * scale);
+  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  return { name: file.name, dataUrl: canvas.toDataURL('image/jpeg', 0.85) };
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function renderSlots() {
+  $('#slots').replaceChildren(...SLOTS.map((sl, i) => {
+    const data = slotData[sl.key];
+    const slot = el('label', 'slot' + (data ? ' filled' : ''));
+    const input = el('input', 'sr-only');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.setAttribute('aria-label', `Photo ${i + 1}: ${sl.title}. ${sl.sub}`);
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      try {
+        slotData[sl.key] = { ...await shrink(file), label: sl.key };
+        errorBox.textContent = '';
+      } catch {
+        errorBox.textContent = `I couldn't read ${file.name}. Try a JPG or PNG.`;
+      }
+      renderSlots();
+      saveProgress();
+    });
+    slot.append(input);
+
+    if (data) {
+      const img = el('img');
+      img.src = data.dataUrl;
+      img.alt = sl.title;
+      const del = el('button', null, '×');
+      del.type = 'button';
+      del.setAttribute('aria-label', `Remove ${sl.title} photo`);
+      del.addEventListener('click', e => {
+        e.preventDefault();
+        delete slotData[sl.key];
+        renderSlots();
+        saveProgress();
+      });
+      slot.append(img, el('span', 'cap', `${i + 1}. ${sl.title}`), del);
+    } else {
+      const inner = el('span', 'in');
+      inner.append(el('span', 'num', i + 1), el('span', 't', sl.title + (sl.required ? ' *' : '')), el('span', 'sub', sl.sub), el('span', 'add', 'Add photo'));
+      slot.append(inner);
+    }
+    return slot;
+  }));
+}
+renderSlots();
+
+
+/* ---- Save progress on this device, so people can finish later ---- */
+const SAVE_KEY = 'sn-questionnaire-v1';
+const SKIP = ['website', 'cf-turnstile-response'];
+function saveProgress() {
+  const fields = {};
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(f => {
+    if (f.type === 'file' || SKIP.includes(f.name)) return;
+    if (f.type === 'checkbox') {
+      if (f.checked) (fields[f.name] = fields[f.name] || []).push(f.value);
+    } else fields[f.name] = f.value;
+  });
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ fields, step }));
+    localStorage.setItem(SAVE_KEY + '-photos', JSON.stringify(slotData));
+  } catch { /* storage full or blocked: answers just aren't saved */ }
+}
+function restoreProgress() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { return 0; }
+  if (!saved || !saved.fields) return 0;
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(f => {
+    if (!(f.name in saved.fields)) return;
+    if (f.type === 'checkbox') f.checked = saved.fields[f.name].includes(f.value);
+    else if (f.type !== 'file') f.value = saved.fields[f.name];
+  });
+  try { Object.assign(slotData, JSON.parse(localStorage.getItem(SAVE_KEY + '-photos')) || {}); } catch {}
+  renderSlots();
+  setSizeExamples();
+  const note = $('#savedNote');
+  note.textContent = 'Welcome back. Your earlier answers have been kept. ';
+  const fresh = el('button', null, 'Start again');
+  fresh.type = 'button';
+  fresh.addEventListener('click', () => { clearProgress(); location.reload(); });
+  note.append(fresh);
+  return Math.min(saved.step || 0, panels.length - 1);
+}
+function clearProgress() {
+  try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY + '-photos'); } catch {}
+}
+form.addEventListener('input', saveProgress);
+form.addEventListener('change', saveProgress);
+
+/* ---- Collect and send ---- */
+function collect() {
+  const fd = new FormData(form);
+  const out = {};
+  for (const [key, value] of fd.entries()) {
+    if (typeof value !== 'string' || key === 'cf-turnstile-response') continue;
+    out[key] = value.trim();
+  }
+  out.body_shape = fd.getAll('body_shape').join(', ');
+  out.turnstile = fd.get('cf-turnstile-response') || '';
+  out.photos = SLOTS.map(sl => slotData[sl.key]).filter(Boolean);
+  return out;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  errorBox.textContent = '';
+
+  if (DESIGN_MODE) return setDone(true); // design mode: don't send
+
+  for (let i = 0; i < panels.length; i++) {
+    const bad = firstInvalid(i);
+    if (bad) { show(i); return bad.reportValidity(); }
+  }
+  if (!slotData.front) {
+    show(3);
+    errorBox.textContent = 'Please add your full-length photo facing the camera (photo 2).';
+    return;
+  }
+
+  const btn = $('#submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids a CORS preflight
+      body: JSON.stringify(collect()),
+    });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error);
+    clearProgress();
+    setDone(true);
+  } catch (err) {
+    errorBox.textContent = err.message || 'Something went wrong. Please try again.';
+    if (window.turnstile) turnstile.reset();
+    btn.disabled = false;
+    btn.textContent = 'Send questionnaire';
+  }
+});
+
+/* ---- Design mode: step jumper (temporary) ---- */
+if (DESIGN_MODE) {
+  const bar = el('div', null, 'Design');
+  bar.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:4px;align-items:center;background:#3B302A;color:#FBF8F3;padding:6px 8px;border-radius:6px;font:11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase';
+  const go = (label, fn) => {
+    const b = el('button', null, label);
+    b.type = 'button';
+    b.style.cssText = 'background:transparent;border:1px solid #8C7565;color:#FBF8F3;padding:3px 8px;border-radius:4px;font:inherit;cursor:pointer';
+    b.addEventListener('click', fn);
+    bar.append(b);
+  };
+  [0, 1, 2, 3].forEach(i => go(String(i + 1), () => { setDone(false); show(i); }));
+  go('Thanks', () => setDone(true));
+  document.body.append(bar);
+}
+
+show(restoreProgress(), false);
+
+/* ---- Spam check (Cloudflare Turnstile): only loads once a real site key is pasted in above ---- */
+if (!TURNSTILE_SITE_KEY.startsWith('REPLACE')) {
+  window.onTurnstileLoad = () => turnstile.render('#turnstile', { sitekey: TURNSTILE_SITE_KEY, theme: 'light' });
+  const ts = document.createElement('script');
+  ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+  ts.async = true;
+  document.head.append(ts);
+}
+</script>
+</body>
+</html>
